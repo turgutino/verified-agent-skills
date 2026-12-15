@@ -1,0 +1,30 @@
+{
+  "name": "verified-agent-skills",
+  "version": "1.0.0",
+  "description": "14 production-grade AI coding-agent skills — every skill ships with deterministic Python/Node.js tooling, automated unit tests, golden adversarial evals, and prompt-injection defenses.",
+  "license": "MIT",
+  "author": "Turgut Sofuyev",
+  "scripts": {
+    "test": "python -B scripts/run_all_tests.py",
+    "eval": "python -B evals/run_golden_evals.py",
+    "audit:ci": "node skills/repo-branch-audit/scripts/audit-workflows.mjs ."
+  },
+  "keywords": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "cursor",
+    "pi-package",
+    "security",
+    "code-review",
+    "pdf",
+    "docx",
+    "xlsx"
+  ],
+  "pi": {
+    "skills": [
+      "./skills"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify Skills & Golden Evals (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Audit GitHub Actions workflows
+        run: node skills/repo-branch-audit/scripts/audit-workflows.mjs .
+
+      - name: Run Golden Benchmark Eval Suite
+        run: python -B evals/run_golden_evals.py
+
+      - name: Run All 14 Skill Test Suites
+        run: python -B scripts/run_all_tests.py
