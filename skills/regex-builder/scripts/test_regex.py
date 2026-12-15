@@ -34,7 +34,7 @@ def run_cases(pattern: str, should_match: list[str], should_not_match: list[str]
     return (len(failures) == 0, failures)
 
 
-def check_backtracking_risk(pattern: str, timeout_s: float = 1.0) -> tuple[bool, str]:
+def check_backtracking_risk(pattern: str, timeout_s: float = 0.25) -> tuple[bool, str]:
     """Heuristic ReDoS check: try progressively longer inputs designed to
     trigger catastrophic backtracking (many repeats of a char the pattern
     could match, followed by one that breaks the match), and see if match
@@ -50,7 +50,7 @@ def check_backtracking_risk(pattern: str, timeout_s: float = 1.0) -> tuple[bool,
     # quantified groups can match.
     attack_chars = ["a", "0", " ", "-"]
     for ch in attack_chars:
-        for n in (20, 25, 30):
+        for n in (18, 21, 24, 26, 28):
             attack_input = ch * n + "\x00"  # trailing char that (almost) never matches
             start = time.monotonic()
             try:
