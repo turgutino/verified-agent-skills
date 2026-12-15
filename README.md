@@ -9,6 +9,41 @@ A curated, open-source collection of **14 production-grade AI agent skills** bui
 
 Unlike prompt-only skill collections, **every single skill (14/14)** ships with executable Python or Node.js tooling, automated unit tests, structured JSON output, Windows + POSIX portability, and explicit prompt-injection / trust-boundary defenses.
 
+## Quick Start
+
+Install all 14 skills (or pick individual ones) in one command via the open [`skills.sh`](https://skills.sh) CLI:
+
+```bash
+# Install the full 14-skill pack
+npx skills add turgutino/verified-agent-skills
+
+# Or install a single skill
+npx skills add turgutino/verified-agent-skills --skill auth-authorization-review
+npx skills add turgutino/verified-agent-skills --skill paper-explainer
+```
+
+Verify everything locally in under 10 seconds (zero third-party dependencies required):
+
+```text
+$ python -B evals/run_golden_evals.py
+Verified Agent Skills — Golden Benchmark Evals: 12/12 PASSED
+------------------------------------------------------------------------------
+  [PASS] auth-authorization-review        (0.21s)  exit=2, matched=['express-route-missing-middleware', 'hardcoded-secret-assignment', 'python-route-missing-auth-guard', 'python-unsafe-deserialization']
+  [PASS] database-migration-safety        (0.21s)  exit=2, matched=['create-index-blocking', 'drop-table-or-column', 'not-null-without-default']
+  [PASS] code-review-checklist            (1.00s)  highRisk=1, handoffs=['auth-authorization-review']
+  [PASS] dependency-vulnerability-scan    (0.18s)  matched=['floating-wildcard-version', 'missing-lockfile', 'suspicious-lifecycle-script']
+  [PASS] docx-toolkit                     (0.21s)  exit=2, ins=1, placeholders=['{{COMPANY_NAME}}']
+  [PASS] excel-toolkit                    (0.31s)  exit=2, errors=1, uncached=1, macros=True
+  [PASS] pdf-toolkit                      (0.15s)  fields=['passport_no', 'signed']
+  [PASS] repo-branch-audit (workflows)    (0.12s)  exit=2, matched=['overly-broad-permissions', 'pwn-request-checkout', 'unpinned-action-ref', 'workflow-script-injection']
+  [PASS] sql-query-optimizer              (0.27s)  matched=['delete-without-where', 'leading-wildcard-like', 'select-star']
+  [PASS] accessibility-audit              (0.15s)  matched=['missing-alt', 'non-semantic-interactive']
+  [PASS] regex-builder (ReDoS)            (3.85s)  exit=3, backtracking_risk=None
+  [PASS] data-cleaning                    (0.20s)  exit=0, rows=3
+------------------------------------------------------------------------------
+Scorecard: ALL GOLDEN EVALS PASSED
+```
+
 ---
 
 ## Why This Pack Exists
